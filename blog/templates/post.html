@@ -1,0 +1,6 @@
+{% comment %} Vulnerability 2 — XSS {% endcomment %}
+<h1>{{ post.title }}</h1>
+
+<div>
+    {{ post.content|safe }}
+</div>
