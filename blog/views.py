@@ -12,16 +12,11 @@ def home(request):
 
 # Vulnerability 1 — SQL Injection
 def search(request):
-    query = request.GET.get("q")
+    name = request.GET.get("name")
 
-    cursor = connection.cursor()
+    users = User.objects.filter(username=name)
 
-    raw_query = f"SELECT * FROM blog_post WHERE title LIKE '%{query}%'"
-    cursor.execute(raw_query)
-
-    results = cursor.fetchall()
-
-    return HttpResponse(results)
+    return render(request, "search.html", {"users": users})
 
 # usage
 # http://127.0.0.1:8000/search/?q=Admin
