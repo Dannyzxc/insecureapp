@@ -1,7 +1,7 @@
 <h2>Login</h2>
 
 <form method="POST">
-    {% csrf_token %}
+    {% csrf_token %} <!-- CSRF protection -->
     <input type="text" name="username" placeholder="Username">
     <br><br>
     <input type="password" name="password" placeholder="Password">

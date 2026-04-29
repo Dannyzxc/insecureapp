@@ -1,0 +1,10 @@
+one time :-
+    create new env : python3 -m venv venv
+
+    created req.txt file : pip freeze > requirements.txt
+
+when starting project :-
+    enter env :  source venv/bin/activate
+
+    start project : python manage.py runserver
+

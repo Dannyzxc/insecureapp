@@ -5,11 +5,11 @@
 query = f"SELECT * FROM users WHERE username='{name}'"
 
 Risk:
-Attacker can inject SQL.
+Attacker can inject SQL. 
 
 Example payload:
 ' OR 1=1 --
-
+ 
 ## Secure Fix
 
 users = User.objects.filter(username=name)

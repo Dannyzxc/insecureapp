@@ -4,3 +4,25 @@
 <div>
     {{ post.content|safe }}
 </div>
+
+
+{% comment %} Fix XSS (Cross Site Scripting)
+Vulnerable Template {% endcomment %}
+Hello {{ request.GET.name }}
+
+{% comment %} If autoescape disabled: {% endcomment %}
+
+?name=<script>alert(1)</script>
+{% comment %} Secure Fix
+
+Django templates escape automatically.
+
+Correct: {% endcomment %}
+
+Hello {{ name }}
+
+{% comment %} NEVER use: {% endcomment %}
+
+{{ name|safe }}
+
+{% comment %} unless required. {% endcomment %}
